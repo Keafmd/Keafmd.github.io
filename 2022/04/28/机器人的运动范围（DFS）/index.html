@@ -19,9 +19,13 @@
 <a class="" href="/author/">关于</a></nav>
 <div class="actions"><button id="find" aria-label="搜索文章"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><button id="mode" aria-label="切换深浅色"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg></button></div></div></header>
 <main class="wrap">
-<div class="columns detail"><article><small>2022.04.28</small><h1>机器人的运动范围（DFS）</h1>
-
-<div class="prose "><h1 id="题目"><a href="#题目" class="headerlink" title="题目"></a>题目</h1><p><a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/ji-qi-ren-de-yun-dong-fan-wei-lcof/">机器人的运动范围</a></p>
+<div class="read-meter" aria-hidden="true"></div>
+<div class="columns detail reading">
+<article>
+  <small class="byline"><time datetime="2022-04-28T05:44:27.000Z">2022.04.28</time> · 488 字 · 约 3 分钟</small>
+  <h1 >机器人的运动范围（DFS）</h1>
+  <details class="mobile-outline"><summary>文章目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A2%98%E7%9B%AE"><span class="toc-text">题目</span></a></li></ol></details>
+  <div class="prose"><h2 id="题目"><a href="#题目" class="headerlink" title="题目"></a>题目</h2><p><a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/ji-qi-ren-de-yun-dong-fan-wei-lcof/">机器人的运动范围</a></p>
 <p>难度 中等</p>
 <blockquote>
 <p>地上有一个m行n列的方格，从坐标 [0,0] 到坐标 [m-1,n-1] 。一个机器人从坐标 [0, 0] 的格子开始移动，它每次可以向左、右、上、下移动一格（不能移动到方格外），也不能进入行坐标和列坐标的数位之和大于k的格子。例如，当k为18时，机器人能够进入方格 [35, 37] ，因为3+5+3+7=18。但它不能进入方格 [35, 38]，因为3+5+3+8=19。请问该机器人能够到达多少个格子？</p>
@@ -48,21 +52,29 @@
 
 
 </div>
-<a class="row" href="/2022/04/29/%E5%8A%A0%E6%B2%B9%E7%AB%99%EF%BC%88%E8%B4%AA%E5%BF%83%EF%BC%89/">→ 加油站（贪心）</a><a class="row" href="/2022/04/26/Linux%E9%83%A8%E7%BD%B2%E5%89%8D%E5%90%8E%E7%AB%AF%E5%88%86%E7%A6%BB%E9%A1%B9%E7%9B%AE%EF%BC%88SpringBoot-Vue%EF%BC%89%E3%80%90Nginx%E9%83%A8%E7%BD%B2%E3%80%91/">→ Linux部署前后端分离项目（SpringBoot+Vue）【Nginx部署】</a></article>
+  <section class="credit">
+    <button type="button" data-cite>复制出处</button>
+    <strong>版权与转载</strong>
+    <p><span class="writer">牛哄哄的柯南</span> · <a href="https://keafmd.top/2022/04/28/%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9A%84%E8%BF%90%E5%8A%A8%E8%8C%83%E5%9B%B4%EF%BC%88DFS%EF%BC%89/">原文链接</a> · <a href="/reprinted/">转载说明</a></p>
+    <p>引用请注明出处，第三方内容的权利归原作者所有。</p>
+  </section>
+  <section class="related"><h2>相关阅读</h2>
+    <a class="row" href="/2022/04/29/%E5%8A%A0%E6%B2%B9%E7%AB%99%EF%BC%88%E8%B4%AA%E5%BF%83%EF%BC%89/">加油站（贪心） ↗</a><a class="row" href="/2022/04/25/%E9%AA%8C%E8%AF%81%E5%9B%9E%E6%96%87%E4%B8%B2/">验证回文串 ↗</a><a class="row" href="/2022/04/24/%E4%B9%B0%E5%8D%96%E8%82%A1%E7%A5%A8%E7%9A%84%E6%9C%80%E4%BD%B3%E6%97%B6%E6%9C%BA/">买卖股票的最佳时机 ↗</a>
+  </section>
+  <div class="neighbors">
+    <a href="/2022/04/29/%E5%8A%A0%E6%B2%B9%E7%AB%99%EF%BC%88%E8%B4%AA%E5%BF%83%EF%BC%89/"><small>上一篇</small><br>加油站（贪心）</a>
+  
+    <a href="/2022/04/26/Linux%E9%83%A8%E7%BD%B2%E5%89%8D%E5%90%8E%E7%AB%AF%E5%88%86%E7%A6%BB%E9%A1%B9%E7%9B%AE%EF%BC%88SpringBoot-Vue%EF%BC%89%E3%80%90Nginx%E9%83%A8%E7%BD%B2%E3%80%91/"><small>下一篇</small><br>Linux部署前后端分离项目（SpringBoot+Vue）【Nginx部署】</a>
+  </div>
+</article>
 <aside>
-<h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%A2%98%E7%9B%AE"><span class="toc-text">题目</span></a></li></ol>
-
-<h2>更多内容</h2><div class="tags">
-
-<a href="/photo/">相册</a>
-
-<a href="/projects/">项目</a>
-
-<a href="/tags/">标签</a>
-
-<a href="/categories/">分类</a>
-</div></aside></div>
-
+  <h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A2%98%E7%9B%AE"><span class="toc-text">题目</span></a></li></ol>
+  <div class="tags"><a href="/tags/%E6%AF%8F%E5%A4%A9%E8%BF%9B%E6%AD%A5%E4%B8%80%E7%82%B9%E7%82%B9%E7%B3%BB%E5%88%97/">每天进步一点点系列</a><a href="/tags/DFS/">DFS</a></div>
+  <a href="/archives/">全部文章 →</a>
+</aside>
+</div>
+<dialog class="zoom" aria-label="图片预览"><button aria-label="关闭图片">×</button><img alt=""></dialog>
+<script defer src="/reading.js"></script>
 </main>
 <footer class="wrap">
   <div class="credits">

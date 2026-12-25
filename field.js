@@ -1,4 +1,4 @@
-const dialog = document.querySelector('dialog')
+const dialog = document.querySelector('dialog[data-url]')
 const input = dialog.querySelector('input')
 const results = dialog.querySelector('section')
 let posts
@@ -31,5 +31,3 @@ document.querySelector('#find').onclick = async () => {
     search()
   } catch { results.textContent = '搜索索引加载失败，请稍后重试。' }
 }
-const first = document.querySelector('.prose > h1:first-child')
-if (first && first.textContent.trim() === document.querySelector('article h1').textContent.trim()) first.hidden = true

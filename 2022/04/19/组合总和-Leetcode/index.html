@@ -19,9 +19,13 @@ candidates 中的 同一个"><link rel="canonical" href="https://keafmd.top/2022
 <a class="" href="/author/">关于</a></nav>
 <div class="actions"><button id="find" aria-label="搜索文章"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><button id="mode" aria-label="切换深浅色"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg></button></div></div></header>
 <main class="wrap">
-<div class="columns detail"><article><small>2022.04.19</small><h1>组合总和-Leetcode</h1>
-
-<div class="prose "><h1 id="每日题目"><a href="#每日题目" class="headerlink" title="每日题目"></a>每日题目</h1><p>题目：<a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/combination-sum/">组合总和</a></p>
+<div class="read-meter" aria-hidden="true"></div>
+<div class="columns detail reading">
+<article>
+  <small class="byline"><time datetime="2022-04-19T01:47:00.000Z">2022.04.19</time> · 439 字 · 约 2 分钟</small>
+  <h1 >组合总和-Leetcode</h1>
+  <details class="mobile-outline"><summary>文章目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%AF%8F%E6%97%A5%E9%A2%98%E7%9B%AE"><span class="toc-text">每日题目</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%AF%8F%E6%97%A5%E5%8D%95%E8%AF%8D"><span class="toc-text">每日单词</span></a></li></ol></details>
+  <div class="prose"><h2 id="每日题目"><a href="#每日题目" class="headerlink" title="每日题目"></a>每日题目</h2><p>题目：<a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/combination-sum/">组合总和</a></p>
 <blockquote>
 <p>给你一个 无重复元素 的整数数组 candidates 和一个目标整数 target ，找出 candidates 中可以使数字和为目标数 target 的 所有 不同组合 ，并以列表形式返回。你可以按 任意顺序 返回这些组合。</p>
 <p>candidates 中的 同一个 数字可以 无限制重复被选取 。如果至少一个数字的被选数量不同，则两种组合是不同的。 </p>
@@ -46,23 +50,31 @@ candidates 中的 同一个"><link rel="canonical" href="https://keafmd.top/2022
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Solution</span> </span>&#123;</span><br><span class="line">    <span class="keyword">public</span> List&lt;List&lt;Integer&gt;&gt; combinationSum(<span class="keyword">int</span>[] candidates, <span class="keyword">int</span> target) &#123;</span><br><span class="line">        List&lt;List&lt;Integer&gt;&gt; res =  <span class="keyword">new</span> ArrayList&lt;&gt;();</span><br><span class="line">        <span class="comment">//如果数组为空，直接返回空结果</span></span><br><span class="line">        <span class="keyword">if</span>(candidates==<span class="keyword">null</span>||candidates.length==<span class="number">0</span>)&#123;</span><br><span class="line">            <span class="keyword">return</span> res;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="comment">//先排序</span></span><br><span class="line">        Arrays.sort(candidates);</span><br><span class="line">        <span class="comment">//dfs</span></span><br><span class="line">        dfs(candidates,target,<span class="number">0</span>,<span class="keyword">new</span> ArrayList&lt;&gt;(),res);</span><br><span class="line">        <span class="keyword">return</span> res;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title">dfs</span><span class="params">(<span class="keyword">int</span>[] candidates,<span class="keyword">int</span> target ,<span class="keyword">int</span> start,List&lt;Integer&gt; list,List&lt;List&lt;Integer&gt;&gt; res)</span></span>&#123;</span><br><span class="line">        <span class="comment">//如果目标值为0，说明已经找到一个组合，添加到结果集中</span></span><br><span class="line">        <span class="keyword">if</span>(target==<span class="number">0</span>)&#123;</span><br><span class="line">            res.add(<span class="keyword">new</span> ArrayList&lt;&gt;(list));</span><br><span class="line">            <span class="keyword">return</span>;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="comment">//遍历数组</span></span><br><span class="line">        <span class="keyword">for</span> (<span class="keyword">int</span> i = start; i &lt; candidates.length; i++) &#123;</span><br><span class="line">            <span class="comment">//如果当前值大于目标值，则不需要继续遍历</span></span><br><span class="line">            <span class="keyword">if</span>(candidates[i]&gt;target)&#123;</span><br><span class="line">                <span class="keyword">return</span>;</span><br><span class="line">            &#125;</span><br><span class="line">            list.add(candidates[i]);</span><br><span class="line">            <span class="comment">//更新目标值和起始位置</span></span><br><span class="line">            dfs(candidates,target-candidates[i],i,list,res);</span><br><span class="line">            <span class="comment">//回溯,删除当前值</span></span><br><span class="line">            list.remove(list.size()-<span class="number">1</span>);</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 
-<h1 id="每日单词"><a href="#每日单词" class="headerlink" title="每日单词"></a>每日单词</h1><p><img src="https://cdn.jsdelivr.net/gh/Keafmd/drawing-bed/img/image-20220419095327903.png" alt="image-20220419095327903"></p>
+<h2 id="每日单词"><a href="#每日单词" class="headerlink" title="每日单词"></a>每日单词</h2><p><img src="https://cdn.jsdelivr.net/gh/Keafmd/drawing-bed/img/image-20220419095327903.png" alt="image-20220419095327903"></p>
 </div>
-<a class="row" href="/2022/04/19/%E5%90%8D%E4%BE%A6%E6%8E%A2%E6%9F%AF%E5%8D%97%E6%A0%B8%E5%BF%83%E4%BA%BA%E7%89%A9%E5%9B%BE/">→ 名侦探柯南核心人物图</a><a class="row" href="/2022/04/18/%E8%AE%A1%E7%AE%97%E5%99%A8/">→ 计算器</a></article>
+  <section class="credit">
+    <button type="button" data-cite>复制出处</button>
+    <strong>版权与转载</strong>
+    <p><span class="writer">牛哄哄的柯南</span> · <a href="https://keafmd.top/2022/04/19/%E7%BB%84%E5%90%88%E6%80%BB%E5%92%8C-Leetcode/">原文链接</a> · <a href="/reprinted/">转载说明</a></p>
+    <p>引用请注明出处，第三方内容的权利归原作者所有。</p>
+  </section>
+  <section class="related"><h2>相关阅读</h2>
+    <a class="row" href="/2022/04/29/%E5%8A%A0%E6%B2%B9%E7%AB%99%EF%BC%88%E8%B4%AA%E5%BF%83%EF%BC%89/">加油站（贪心） ↗</a><a class="row" href="/2022/04/28/%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9A%84%E8%BF%90%E5%8A%A8%E8%8C%83%E5%9B%B4%EF%BC%88DFS%EF%BC%89/">机器人的运动范围（DFS） ↗</a><a class="row" href="/2022/04/25/%E9%AA%8C%E8%AF%81%E5%9B%9E%E6%96%87%E4%B8%B2/">验证回文串 ↗</a>
+  </section>
+  <div class="neighbors">
+    <a href="/2022/04/19/%E5%90%8D%E4%BE%A6%E6%8E%A2%E6%9F%AF%E5%8D%97%E6%A0%B8%E5%BF%83%E4%BA%BA%E7%89%A9%E5%9B%BE/"><small>上一篇</small><br>名侦探柯南核心人物图</a>
+  
+    <a href="/2022/04/18/%E8%AE%A1%E7%AE%97%E5%99%A8/"><small>下一篇</small><br>计算器</a>
+  </div>
+</article>
 <aside>
-<h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%AF%8F%E6%97%A5%E9%A2%98%E7%9B%AE"><span class="toc-text">每日题目</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%AF%8F%E6%97%A5%E5%8D%95%E8%AF%8D"><span class="toc-text">每日单词</span></a></li></ol>
-
-<h2>更多内容</h2><div class="tags">
-
-<a href="/photo/">相册</a>
-
-<a href="/projects/">项目</a>
-
-<a href="/tags/">标签</a>
-
-<a href="/categories/">分类</a>
-</div></aside></div>
-
+  <h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%AF%8F%E6%97%A5%E9%A2%98%E7%9B%AE"><span class="toc-text">每日题目</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%AF%8F%E6%97%A5%E5%8D%95%E8%AF%8D"><span class="toc-text">每日单词</span></a></li></ol>
+  <div class="tags"><a href="/tags/%E6%AF%8F%E5%A4%A9%E8%BF%9B%E6%AD%A5%E4%B8%80%E7%82%B9%E7%82%B9%E7%B3%BB%E5%88%97/">每天进步一点点系列</a></div>
+  <a href="/archives/">全部文章 →</a>
+</aside>
+</div>
+<dialog class="zoom" aria-label="图片预览"><button aria-label="关闭图片">×</button><img alt=""></dialog>
+<script defer src="/reading.js"></script>
 </main>
 <footer class="wrap">
   <div class="credits">

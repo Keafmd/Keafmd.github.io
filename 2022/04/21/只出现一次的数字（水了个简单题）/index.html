@@ -19,9 +19,13 @@
 <a class="" href="/author/">关于</a></nav>
 <div class="actions"><button id="find" aria-label="搜索文章"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><button id="mode" aria-label="切换深浅色"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg></button></div></div></header>
 <main class="wrap">
-<div class="columns detail"><article><small>2022.04.21</small><h1>只出现一次的数字（水了个简单题）</h1>
-
-<div class="prose "><h1 id="题目"><a href="#题目" class="headerlink" title="题目"></a>题目</h1><p>题目：<a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/single-number/">只出现一次的数字</a></p>
+<div class="read-meter" aria-hidden="true"></div>
+<div class="columns detail reading">
+<article>
+  <small class="byline"><time datetime="2022-04-21T11:59:40.000Z">2022.04.21</time> · 285 字 · 约 2 分钟</small>
+  <h1 >只出现一次的数字（水了个简单题）</h1>
+  <details class="mobile-outline"><summary>文章目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A2%98%E7%9B%AE"><span class="toc-text">题目</span></a></li></ol></details>
+  <div class="prose"><h2 id="题目"><a href="#题目" class="headerlink" title="题目"></a>题目</h2><p>题目：<a target="_blank" rel="noopener" href="https://leetcode-cn.com/problems/single-number/">只出现一次的数字</a></p>
 <blockquote>
 <p>给定一个非空整数数组，除了某个元素只出现一次以外，其余每个元素均出现两次。找出那个只出现了一次的元素。</p>
 <p>说明：你的算法应该具有线性时间复杂度。 你可以不使用额外空间来实现吗？</p>
@@ -48,21 +52,29 @@
 <p><strong>代码：</strong></p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Solution</span> </span>&#123;</span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="keyword">int</span> <span class="title">singleNumber</span><span class="params">(<span class="keyword">int</span>[] nums)</span> </span>&#123;</span><br><span class="line">        <span class="comment">//用异或 ，因为 a^b^a = b </span></span><br><span class="line">        <span class="keyword">int</span> res = <span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="keyword">int</span> num : nums) &#123;</span><br><span class="line">            <span class="comment">//所以</span></span><br><span class="line">            res ^= num;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> res;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 </div>
-<a class="row" href="/2022/04/22/%E6%9C%80%E9%95%BF%E8%BF%9E%E7%BB%AD%E5%BA%8F%E5%88%97/">→ 最长连续序列</a><a class="row" href="/2022/04/19/%E5%90%8D%E4%BE%A6%E6%8E%A2%E6%9F%AF%E5%8D%97%E6%A0%B8%E5%BF%83%E4%BA%BA%E7%89%A9%E5%9B%BE/">→ 名侦探柯南核心人物图</a></article>
+  <section class="credit">
+    <button type="button" data-cite>复制出处</button>
+    <strong>版权与转载</strong>
+    <p><span class="writer">牛哄哄的柯南</span> · <a href="https://keafmd.top/2022/04/21/%E5%8F%AA%E5%87%BA%E7%8E%B0%E4%B8%80%E6%AC%A1%E7%9A%84%E6%95%B0%E5%AD%97%EF%BC%88%E6%B0%B4%E4%BA%86%E4%B8%AA%E7%AE%80%E5%8D%95%E9%A2%98%EF%BC%89/">原文链接</a> · <a href="/reprinted/">转载说明</a></p>
+    <p>引用请注明出处，第三方内容的权利归原作者所有。</p>
+  </section>
+  <section class="related"><h2>相关阅读</h2>
+    <a class="row" href="/2022/04/29/%E5%8A%A0%E6%B2%B9%E7%AB%99%EF%BC%88%E8%B4%AA%E5%BF%83%EF%BC%89/">加油站（贪心） ↗</a><a class="row" href="/2022/04/28/%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9A%84%E8%BF%90%E5%8A%A8%E8%8C%83%E5%9B%B4%EF%BC%88DFS%EF%BC%89/">机器人的运动范围（DFS） ↗</a><a class="row" href="/2022/04/25/%E9%AA%8C%E8%AF%81%E5%9B%9E%E6%96%87%E4%B8%B2/">验证回文串 ↗</a>
+  </section>
+  <div class="neighbors">
+    <a href="/2022/04/22/%E6%9C%80%E9%95%BF%E8%BF%9E%E7%BB%AD%E5%BA%8F%E5%88%97/"><small>上一篇</small><br>最长连续序列</a>
+  
+    <a href="/2022/04/19/%E5%90%8D%E4%BE%A6%E6%8E%A2%E6%9F%AF%E5%8D%97%E6%A0%B8%E5%BF%83%E4%BA%BA%E7%89%A9%E5%9B%BE/"><small>下一篇</small><br>名侦探柯南核心人物图</a>
+  </div>
+</article>
 <aside>
-<h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%A2%98%E7%9B%AE"><span class="toc-text">题目</span></a></li></ol>
-
-<h2>更多内容</h2><div class="tags">
-
-<a href="/photo/">相册</a>
-
-<a href="/projects/">项目</a>
-
-<a href="/tags/">标签</a>
-
-<a href="/categories/">分类</a>
-</div></aside></div>
-
+  <h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A2%98%E7%9B%AE"><span class="toc-text">题目</span></a></li></ol>
+  <div class="tags"><a href="/tags/%E6%AF%8F%E5%A4%A9%E8%BF%9B%E6%AD%A5%E4%B8%80%E7%82%B9%E7%82%B9%E7%B3%BB%E5%88%97/">每天进步一点点系列</a></div>
+  <a href="/archives/">全部文章 →</a>
+</aside>
+</div>
+<dialog class="zoom" aria-label="图片预览"><button aria-label="关闭图片">×</button><img alt=""></dialog>
+<script defer src="/reading.js"></script>
 </main>
 <footer class="wrap">
   <div class="credits">

@@ -18,11 +18,15 @@
 <a class="" href="/author/">关于</a></nav>
 <div class="actions"><button id="find" aria-label="搜索文章"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><button id="mode" aria-label="切换深浅色"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg></button></div></div></header>
 <main class="wrap">
-<div class="columns detail"><article><small>2022.06.17</small><h1>Linux部署Tomcat踩的坑以及解决方案【8080无法访问、日志显示XX端口被占用、修改默认端口、无法提供安全连接】</h1>
-
-<div class="prose "><h1 id="Linux部署Tomcat踩的坑以及解决方案【8080无法访问、日志显示XX端口被占用、修改默认端口、无法提供安全连接】"><a href="#Linux部署Tomcat踩的坑以及解决方案【8080无法访问、日志显示XX端口被占用、修改默认端口、无法提供安全连接】" class="headerlink" title="Linux部署Tomcat踩的坑以及解决方案【8080无法访问、日志显示XX端口被占用、修改默认端口、无法提供安全连接】"></a>Linux部署Tomcat踩的坑以及解决方案【8080无法访问、日志显示XX端口被占用、修改默认端口、无法提供安全连接】</h1><h3 id="8080无法访问"><a href="#8080无法访问" class="headerlink" title="8080无法访问"></a>8080无法访问</h3><p>解压开压缩包后，执行bin目录下的 <code>startup.sh</code> 后，访问8080端口 ，不能访问，效果如下：</p>
+<div class="read-meter" aria-hidden="true"></div>
+<div class="columns detail reading">
+<article>
+  <small class="byline"><time datetime="2022-06-17T10:11:05.000Z">2022.06.17</time> · 311 字 · 约 2 分钟</small>
+  <h1 id="Linux部署Tomcat踩的坑以及解决方案【8080无法访问、日志显示XX端口被占用、修改默认端口、无法提供安全连接】">Linux部署Tomcat踩的坑以及解决方案【8080无法访问、日志显示XX端口被占用、修改默认端口、无法提供安全连接】</h1>
+  <details class="mobile-outline"><summary>文章目录</summary><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#8080%E6%97%A0%E6%B3%95%E8%AE%BF%E9%97%AE"><span class="toc-text">8080无法访问</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A7%A3%E5%86%B3%E8%BF%87%E7%A8%8B"><span class="toc-text">解决过程</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%97%A5%E5%BF%97%E6%98%BE%E7%A4%BAXX%E7%AB%AF%E5%8F%A3%E8%A2%AB%E5%8D%A0%E7%94%A8"><span class="toc-text">日志显示XX端口被占用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BF%AE%E6%94%B9%E9%BB%98%E8%AE%A4%E7%AB%AF%E5%8F%A3"><span class="toc-text">修改默认端口</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%97%A0%E6%B3%95%E6%8F%90%E4%BE%9B%E5%AE%89%E5%85%A8%E8%BF%9E%E6%8E%A5"><span class="toc-text">无法提供安全连接</span></a></li></ol></details>
+  <div class="prose"><h3 id="8080无法访问"><a href="#8080无法访问" class="headerlink" title="8080无法访问"></a>8080无法访问</h3><p>解压开压缩包后，执行bin目录下的 <code>startup.sh</code> 后，访问8080端口 ，不能访问，效果如下：</p>
 <p><img src="https://cdn.jsdelivr.net/gh/Keafmd/drawing-bed/img/202206170943856.png" alt="image-20220617094355793"></p>
-<h2 id="解决过程"><a href="#解决过程" class="headerlink" title="解决过程"></a>解决过程</h2><p>==先看下日志==，在logs目录下的<code>catalina.out</code>：</p>
+<h2 id="解决过程"><a href="#解决过程" class="headerlink" title="解决过程"></a>解决过程</h2><p><mark>先看下日志</mark>，在logs目录下的<code>catalina.out</code>：</p>
 <a id="more"></a>
 
 <p>会发现提示有错误：</p>
@@ -38,7 +42,7 @@
 <p>日志中有其它的端口被占用，同理。</p>
 <h3 id="修改默认端口"><a href="#修改默认端口" class="headerlink" title="修改默认端口"></a>修改默认端口</h3><p><strong>还有一个问题8080端口 被其它应用用了，不能杀死，我需要修改。</strong></p>
 <p><img src="https://cdn.jsdelivr.net/gh/Keafmd/drawing-bed/img/202206171004229.png" alt="image-20220617100404940"></p>
-<p>==再次关闭然后执行：在bin目录下先执行 <code>./shutdown.sh</code> 然后在执行<code>./startup.sh</code>==</p>
+<p><mark>再次关闭然后执行：在bin目录下先执行 <code>./shutdown.sh</code> 然后在执行<code>./startup.sh</code></mark></p>
 <p>再看日志：【阿西，还有报错】</p>
 <p><img src="https://cdn.jsdelivr.net/gh/Keafmd/drawing-bed/img/202206171042479.png" alt="image-20220617100559866"></p>
 <p>在tomcat的<code>/conf</code>下的<code>server.xml</code>文件中加入：</p>
@@ -46,10 +50,10 @@
 <p><img src="https://cdn.jsdelivr.net/gh/Keafmd/drawing-bed/img/202206171028712.png" alt="image-20220617102843849"></p>
 <p>再次重启，再看日志</p>
 <p><img src="https://cdn.jsdelivr.net/gh/Keafmd/drawing-bed/img/202206171042606.png" alt="image-20220617103213404"></p>
-<p>没毛病了，再次访问，注意是修改后的端口，不是默认的8080了，是修改后的8069，注意==需要提前打开防火墙或安全组==</p>
+<p>没毛病了，再次访问，注意是修改后的端口，不是默认的8080了，是修改后的8069，注意<mark>需要提前打开防火墙或安全组</mark></p>
 <h3 id="无法提供安全连接"><a href="#无法提供安全连接" class="headerlink" title="无法提供安全连接"></a>无法提供安全连接</h3><p>访问效果：</p>
 <p><img src="https://cdn.jsdelivr.net/gh/Keafmd/drawing-bed/img/202206171042175.png" alt="image-20220617103109889"></p>
-<p>出现这样，是==写成了<code>https</code>,改成<code>http</code>就好了==</p>
+<p>出现这样，是<mark>写成了<code>https</code>,改成<code>http</code>就好了</mark></p>
 <p><img src="C:%5CUsers%5C%E7%AB%A0%E8%B4%BA%E9%BE%99%5CAppData%5CRoaming%5CTypora%5Ctypora-user-images%5Cimage-20220617103353118.png" alt="image-20220617103353118"></p>
 <p><strong>搞定</strong> </p>
 <p><img src="https://cdn.jsdelivr.net/gh/Keafmd/drawing-bed/img/202206171042924.png" alt="image-20220617103424018"></p>
@@ -60,21 +64,27 @@
 <p>keafmd</p>
 </blockquote>
 </div>
-<a class="row" href="/2022/04/29/%E5%8A%A0%E6%B2%B9%E7%AB%99%EF%BC%88%E8%B4%AA%E5%BF%83%EF%BC%89/">→ 加油站（贪心）</a></article>
+  <section class="credit">
+    <button type="button" data-cite>复制出处</button>
+    <strong>版权与转载</strong>
+    <p><span class="writer">牛哄哄的柯南</span> · <a href="https://keafmd.top/2022/06/17/Linux%E9%83%A8%E7%BD%B2Tomcat%E8%B8%A9%E7%9A%84%E5%9D%91%E4%BB%A5%E5%8F%8A%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88%E3%80%908080%E6%97%A0%E6%B3%95%E8%AE%BF%E9%97%AE%E3%80%81%E6%97%A5%E5%BF%97%E6%98%BE%E7%A4%BAXX%E7%AB%AF%E5%8F%A3%E8%A2%AB%E5%8D%A0%E7%94%A8%E3%80%81%E4%BF%AE%E6%94%B9%E9%BB%98%E8%AE%A4%E7%AB%AF%E5%8F%A3%E3%80%81%E6%97%A0%E6%B3%95%E6%8F%90%E4%BE%9B%E5%AE%89%E5%85%A8%E8%BF%9E%E6%8E%A5%E3%80%91/">原文链接</a> · <a href="/reprinted/">转载说明</a></p>
+    <p>引用请注明出处，第三方内容的权利归原作者所有。</p>
+  </section>
+  <section class="related"><h2>相关阅读</h2>
+    <a class="row" href="/2022/04/26/Linux%E9%83%A8%E7%BD%B2%E5%89%8D%E5%90%8E%E7%AB%AF%E5%88%86%E7%A6%BB%E9%A1%B9%E7%9B%AE%EF%BC%88SpringBoot-Vue%EF%BC%89%E3%80%90Nginx%E9%83%A8%E7%BD%B2%E3%80%91/">Linux部署前后端分离项目（SpringBoot+Vue）【Nginx部署】 ↗</a>
+  </section>
+  <div class="neighbors">
+    <a href="/2022/04/29/%E5%8A%A0%E6%B2%B9%E7%AB%99%EF%BC%88%E8%B4%AA%E5%BF%83%EF%BC%89/"><small>下一篇</small><br>加油站（贪心）</a>
+  </div>
+</article>
 <aside>
-<h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#Linux%E9%83%A8%E7%BD%B2Tomcat%E8%B8%A9%E7%9A%84%E5%9D%91%E4%BB%A5%E5%8F%8A%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88%E3%80%908080%E6%97%A0%E6%B3%95%E8%AE%BF%E9%97%AE%E3%80%81%E6%97%A5%E5%BF%97%E6%98%BE%E7%A4%BAXX%E7%AB%AF%E5%8F%A3%E8%A2%AB%E5%8D%A0%E7%94%A8%E3%80%81%E4%BF%AE%E6%94%B9%E9%BB%98%E8%AE%A4%E7%AB%AF%E5%8F%A3%E3%80%81%E6%97%A0%E6%B3%95%E6%8F%90%E4%BE%9B%E5%AE%89%E5%85%A8%E8%BF%9E%E6%8E%A5%E3%80%91"><span class="toc-text">Linux部署Tomcat踩的坑以及解决方案【8080无法访问、日志显示XX端口被占用、修改默认端口、无法提供安全连接】</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#8080%E6%97%A0%E6%B3%95%E8%AE%BF%E9%97%AE"><span class="toc-text">8080无法访问</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A7%A3%E5%86%B3%E8%BF%87%E7%A8%8B"><span class="toc-text">解决过程</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%97%A5%E5%BF%97%E6%98%BE%E7%A4%BAXX%E7%AB%AF%E5%8F%A3%E8%A2%AB%E5%8D%A0%E7%94%A8"><span class="toc-text">日志显示XX端口被占用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BF%AE%E6%94%B9%E9%BB%98%E8%AE%A4%E7%AB%AF%E5%8F%A3"><span class="toc-text">修改默认端口</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%97%A0%E6%B3%95%E6%8F%90%E4%BE%9B%E5%AE%89%E5%85%A8%E8%BF%9E%E6%8E%A5"><span class="toc-text">无法提供安全连接</span></a></li></ol></li></ol></li></ol>
-
-<h2>更多内容</h2><div class="tags">
-
-<a href="/photo/">相册</a>
-
-<a href="/projects/">项目</a>
-
-<a href="/tags/">标签</a>
-
-<a href="/categories/">分类</a>
-</div></aside></div>
-
+  <h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#8080%E6%97%A0%E6%B3%95%E8%AE%BF%E9%97%AE"><span class="toc-text">8080无法访问</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A7%A3%E5%86%B3%E8%BF%87%E7%A8%8B"><span class="toc-text">解决过程</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%97%A5%E5%BF%97%E6%98%BE%E7%A4%BAXX%E7%AB%AF%E5%8F%A3%E8%A2%AB%E5%8D%A0%E7%94%A8"><span class="toc-text">日志显示XX端口被占用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BF%AE%E6%94%B9%E9%BB%98%E8%AE%A4%E7%AB%AF%E5%8F%A3"><span class="toc-text">修改默认端口</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%97%A0%E6%B3%95%E6%8F%90%E4%BE%9B%E5%AE%89%E5%85%A8%E8%BF%9E%E6%8E%A5"><span class="toc-text">无法提供安全连接</span></a></li></ol>
+  <div class="tags"><a href="/tags/linux/">linux</a></div>
+  <a href="/archives/">全部文章 →</a>
+</aside>
+</div>
+<dialog class="zoom" aria-label="图片预览"><button aria-label="关闭图片">×</button><img alt=""></dialog>
+<script defer src="/reading.js"></script>
 </main>
 <footer class="wrap">
   <div class="credits">

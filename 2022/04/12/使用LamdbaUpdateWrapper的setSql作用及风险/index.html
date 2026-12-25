@@ -17,9 +17,13 @@
 <a class="" href="/author/">关于</a></nav>
 <div class="actions"><button id="find" aria-label="搜索文章"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><button id="mode" aria-label="切换深浅色"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg></button></div></div></header>
 <main class="wrap">
-<div class="columns detail"><article><small>2022.04.12</small><h1>使用LamdbaUpdateWrapper的setSql作用及风险</h1>
-
-<div class="prose "><h1 id="问题引入"><a href="#问题引入" class="headerlink" title="问题引入"></a>问题引入</h1><blockquote>
+<div class="read-meter" aria-hidden="true"></div>
+<div class="columns detail reading">
+<article>
+  <small class="byline"><time datetime="2022-04-12T10:10:34.000Z">2022.04.12</time> · 253 字 · 约 1 分钟</small>
+  <h1 >使用LamdbaUpdateWrapper的setSql作用及风险</h1>
+  <details class="mobile-outline"><summary>文章目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%97%AE%E9%A2%98%E5%BC%95%E5%85%A5"><span class="toc-text">问题引入</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%AF%8F%E6%97%A5%E5%8D%95%E8%AF%8D"><span class="toc-text">每日单词</span></a></li></ol></details>
+  <div class="prose"><h2 id="问题引入"><a href="#问题引入" class="headerlink" title="问题引入"></a>问题引入</h2><blockquote>
 <p>先思考下：我们要对数据库里面的某条数据进行更新，并且想要在某个字段原先的基础上修改，我们怎么办？</p>
 </blockquote>
 <a id="more"></a>
@@ -39,23 +43,31 @@
 
 <p><img src="https://cdn.jsdelivr.net/gh/Keafmd/drawing-bed/img/image-20220418154212043.png" alt="image-20220418154212043"></p>
 <p>不过话说回来，这也就是开发人员能接触到的，只是证明mybatis-plus并没有对setSql()进行过滤，是采取直接拼上去的方式。</p>
-<h1 id="每日单词"><a href="#每日单词" class="headerlink" title="每日单词"></a>每日单词</h1><p><img src="https://cdn.jsdelivr.net/gh/Keafmd/drawing-bed/img/image-20220418154234138.png" alt="image-20220418154234138"></p>
+<h2 id="每日单词"><a href="#每日单词" class="headerlink" title="每日单词"></a>每日单词</h2><p><img src="https://cdn.jsdelivr.net/gh/Keafmd/drawing-bed/img/image-20220418154234138.png" alt="image-20220418154234138"></p>
 </div>
-<a class="row" href="/2022/04/18/%E8%AE%A1%E7%AE%97%E5%99%A8/">→ 计算器</a><a class="row" href="/2022/04/12/%E6%9C%80%E5%B0%8F%E5%B7%AE%E5%80%BC%EF%BC%88%E9%99%84%E5%8A%A0%E5%8D%95%E8%AF%8D%E7%A7%AF%E7%B4%AF%EF%BC%89/">→ 最小差值（附加单词积累）</a></article>
+  <section class="credit">
+    <button type="button" data-cite>复制出处</button>
+    <strong>版权与转载</strong>
+    <p><span class="writer">牛哄哄的柯南</span> · <a href="https://keafmd.top/2022/04/12/%E4%BD%BF%E7%94%A8LamdbaUpdateWrapper%E7%9A%84setSql%E4%BD%9C%E7%94%A8%E5%8F%8A%E9%A3%8E%E9%99%A9/">原文链接</a> · <a href="/reprinted/">转载说明</a></p>
+    <p>引用请注明出处，第三方内容的权利归原作者所有。</p>
+  </section>
+  <section class="related"><h2>相关阅读</h2>
+    <a class="row" href="/2021/08/06/%E6%B5%85%E6%98%BE%E7%90%86%E8%A7%A3Java%E6%B3%9B%E5%9E%8B%E7%9A%84super%E5%92%8Cextends/">浅显理解Java泛型的super和extends ↗</a>
+  </section>
+  <div class="neighbors">
+    <a href="/2022/04/18/%E8%AE%A1%E7%AE%97%E5%99%A8/"><small>上一篇</small><br>计算器</a>
+  
+    <a href="/2022/04/12/%E6%9C%80%E5%B0%8F%E5%B7%AE%E5%80%BC%EF%BC%88%E9%99%84%E5%8A%A0%E5%8D%95%E8%AF%8D%E7%A7%AF%E7%B4%AF%EF%BC%89/"><small>下一篇</small><br>最小差值（附加单词积累）</a>
+  </div>
+</article>
 <aside>
-<h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%97%AE%E9%A2%98%E5%BC%95%E5%85%A5"><span class="toc-text">问题引入</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%AF%8F%E6%97%A5%E5%8D%95%E8%AF%8D"><span class="toc-text">每日单词</span></a></li></ol>
-
-<h2>更多内容</h2><div class="tags">
-
-<a href="/photo/">相册</a>
-
-<a href="/projects/">项目</a>
-
-<a href="/tags/">标签</a>
-
-<a href="/categories/">分类</a>
-</div></aside></div>
-
+  <h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%97%AE%E9%A2%98%E5%BC%95%E5%85%A5"><span class="toc-text">问题引入</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%AF%8F%E6%97%A5%E5%8D%95%E8%AF%8D"><span class="toc-text">每日单词</span></a></li></ol>
+  <div class="tags"><a href="/tags/java/">java</a></div>
+  <a href="/archives/">全部文章 →</a>
+</aside>
+</div>
+<dialog class="zoom" aria-label="图片预览"><button aria-label="关闭图片">×</button><img alt=""></dialog>
+<script defer src="/reading.js"></script>
 </main>
 <footer class="wrap">
   <div class="credits">

@@ -20,9 +20,13 @@
 <a class="" href="/author/">关于</a></nav>
 <div class="actions"><button id="find" aria-label="搜索文章"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><button id="mode" aria-label="切换深浅色"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg></button></div></div></header>
 <main class="wrap">
-<div class="columns detail"><article><small>2022.04.26</small><h1>Linux部署前后端分离项目（SpringBoot+Vue）【Nginx部署】</h1>
-
-<div class="prose "><h1 id="需求引入"><a href="#需求引入" class="headerlink" title="需求引入"></a>需求引入</h1><blockquote>
+<div class="read-meter" aria-hidden="true"></div>
+<div class="columns detail reading">
+<article>
+  <small class="byline"><time datetime="2022-04-26T09:27:50.000Z">2022.04.26</time> · 1,209 字 · 约 5 分钟</small>
+  <h1 >Linux部署前后端分离项目（SpringBoot+Vue）【Nginx部署】</h1>
+  <details class="mobile-outline"><summary>文章目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%9C%80%E6%B1%82%E5%BC%95%E5%85%A5"><span class="toc-text">需求引入</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4"><span class="toc-text">步骤</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1%E3%80%81%E5%AF%B9%E5%89%8D%E7%AB%AF%E9%A1%B9%E7%9B%AE%E7%9A%84baseURL%E8%BF%9B%E8%A1%8C%E4%BF%AE%E6%94%B9"><span class="toc-text">1、对前端项目的baseURL进行修改</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2%E3%80%81%E6%89%93%E5%8C%85%E5%89%8D%E7%AB%AF%E9%A1%B9%E7%9B%AE"><span class="toc-text">2、打包前端项目</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3%E3%80%81%E6%89%93%E5%8C%85%E5%90%8E%E7%AB%AF%E9%A1%B9%E7%9B%AE"><span class="toc-text">3、打包后端项目</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4%E3%80%81%E6%8A%8Ajar%E5%8C%85%E5%92%8Cdist%E6%96%87%E4%BB%B6%E5%A4%B9%E4%B8%8A%E4%BC%A0%E7%9A%84%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="toc-text">4、把jar包和dist文件夹上传的服务器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5%E3%80%81%E4%BF%AE%E6%94%B9nginx%E7%9A%84%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="toc-text">5、修改nginx的配置文件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6%E3%80%81%E5%90%AF%E5%8A%A8%E5%90%8E%E7%AB%AF%E9%A1%B9%E7%9B%AE"><span class="toc-text">6、启动后端项目</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7%E3%80%81%E6%97%A5%E5%BF%97%E6%9F%A5%E7%9C%8B"><span class="toc-text">7、日志查看</span></a></li></ol></li></ol></details>
+  <div class="prose"><h2 id="需求引入"><a href="#需求引入" class="headerlink" title="需求引入"></a>需求引入</h2><blockquote>
 <p>题外话：这种标题网上一搜全是，我为啥还写这篇文章，一是作为笔记，二是可能不同人遇到的问题不一样，处理方案也不同，我多发一篇，就帮助读这篇文章的你多一种部署成功的情况。</p>
 <p>这个时候最多的是部署毕设吧，今天有朋友问我，我就整理成一篇文章供大家参考。</p>
 </blockquote>
@@ -30,14 +34,14 @@
 <p>Linux安装jdk可以看我的这篇文章：<a target="_blank" rel="noopener" href="https://blog.csdn.net/weixin_43883917/article/details/117256094">学妹跑过来抱着我的胳膊让我帮她在Linux上装jdk【手把手教学】</a></p>
 <a id="more"></a>
 
-<h1 id="步骤"><a href="#步骤" class="headerlink" title="步骤"></a>步骤</h1><h2 id="1、对前端项目的baseURL进行修改"><a href="#1、对前端项目的baseURL进行修改" class="headerlink" title="1、对前端项目的baseURL进行修改"></a>1、对前端项目的baseURL进行修改</h2><p>  82是你想在服务器那个端口访问这个项目，自己根据情况更改，XXXX是自己的服务器ip</p>
+<h2 id="步骤"><a href="#步骤" class="headerlink" title="步骤"></a>步骤</h2><h3 id="1、对前端项目的baseURL进行修改"><a href="#1、对前端项目的baseURL进行修改" class="headerlink" title="1、对前端项目的baseURL进行修改"></a>1、对前端项目的baseURL进行修改</h3><p>  82是你想在服务器那个端口访问这个项目，自己根据情况更改，XXXX是自己的服务器ip</p>
 <p>加个api是为了后面在nginx处理，随便写，不一样非要是api，后面nginx中对应上就行</p>
 <figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">&#x2F;&#x2F; baseURL: &#39;http:&#x2F;&#x2F;127.0.0.1:8082&#x2F;pethospital&#x2F;&#39;,</span><br><span class="line">baseURL: &#39;http:&#x2F;&#x2F;XXXX:82&#x2F;api&#x2F;pethospital&#x2F;&#39;,</span><br></pre></td></tr></table></figure>
 <p><img src="https://cdn.jsdelivr.net/gh/Keafmd/drawing-bed/img/202204261746333.png" alt="image-20220426174636615"></p>
-<h2 id="2、打包前端项目"><a href="#2、打包前端项目" class="headerlink" title="2、打包前端项目"></a>2、打包前端项目</h2><p>在前端项目所在目录的控制台执行<code>npm run build</code></p>
+<h3 id="2、打包前端项目"><a href="#2、打包前端项目" class="headerlink" title="2、打包前端项目"></a>2、打包前端项目</h3><p>在前端项目所在目录的控制台执行<code>npm run build</code></p>
 <p><img src="https://cdn.jsdelivr.net/gh/Keafmd/drawing-bed/img/202204261749220.png" alt="image-20220426174930105"></p>
 <p>然后就会在项目的根目录下生成 <code>dist</code> 文件夹，一会再用。</p>
-<h2 id="3、打包后端项目"><a href="#3、打包后端项目" class="headerlink" title="3、打包后端项目"></a>3、打包后端项目</h2><p>注意点说一下，打成jar包（其它什么包都行）但是后面步骤就不同了，就跟着打jar包即可，在pom.xml中加上<code>spring-boot-maven-plugin</code></p>
+<h3 id="3、打包后端项目"><a href="#3、打包后端项目" class="headerlink" title="3、打包后端项目"></a>3、打包后端项目</h3><p>注意点说一下，打成jar包（其它什么包都行）但是后面步骤就不同了，就跟着打jar包即可，在pom.xml中加上<code>spring-boot-maven-plugin</code></p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">packaging</span>&gt;</span>jar<span class="tag">&lt;/<span class="name">packaging</span>&gt;</span></span><br><span class="line"></span><br><span class="line"><span class="tag">&lt;<span class="name">build</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">plugins</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">plugin</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>org.springframework.boot<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>spring-boot-maven-plugin<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">plugin</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">plugins</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">build</span>&gt;</span></span><br></pre></td></tr></table></figure>
 
 
@@ -46,10 +50,10 @@
 </blockquote>
 <p><img src="https://cdn.jsdelivr.net/gh/Keafmd/drawing-bed/img/202204261757250.png" alt="image-20220426175717713"></p>
 <p>打包完成后，在target目录下就会出现一个jar包，留着下一步用，还有上面的前端的dist文件夹。</p>
-<h2 id="4、把jar包和dist文件夹上传的服务器"><a href="#4、把jar包和dist文件夹上传的服务器" class="headerlink" title="4、把jar包和dist文件夹上传的服务器"></a>4、把jar包和dist文件夹上传的服务器</h2><p><strong>用什么工具都行xftp或MobaXterm，为了能跟着搞成，我下面说的可能很细，嫌弃多余跳着看即可，有基础的根据自己情况变更都可以，没经验的就跟着来，至少能成功。</strong></p>
+<h3 id="4、把jar包和dist文件夹上传的服务器"><a href="#4、把jar包和dist文件夹上传的服务器" class="headerlink" title="4、把jar包和dist文件夹上传的服务器"></a>4、把jar包和dist文件夹上传的服务器</h3><p><strong>用什么工具都行xftp或MobaXterm，为了能跟着搞成，我下面说的可能很细，嫌弃多余跳着看即可，有基础的根据自己情况变更都可以，没经验的就跟着来，至少能成功。</strong></p>
 <p>在服务器根目录下创建个 文件夹存放 <code>mkdir pet</code>，然后把jar包和dist文件夹都移动到这里就行</p>
 <p><img src="https://cdn.jsdelivr.net/gh/Keafmd/drawing-bed/img/202204261852044.png" alt="image-20220426185159386"></p>
-<h2 id="5、修改nginx的配置文件"><a href="#5、修改nginx的配置文件" class="headerlink" title="5、修改nginx的配置文件"></a>5、修改nginx的配置文件</h2><p>我的配置文件目录在 <code>/etc/nginx</code>（cd /etc/nginx），编辑<code>nginx.conf</code>文件（vim nginx.conf），因为我的里面配置了其它的内容，我都粘贴出来看起来可能更复杂，我截取重点粘出来。</p>
+<h3 id="5、修改nginx的配置文件"><a href="#5、修改nginx的配置文件" class="headerlink" title="5、修改nginx的配置文件"></a>5、修改nginx的配置文件</h3><p>我的配置文件目录在 <code>/etc/nginx</code>（cd /etc/nginx），编辑<code>nginx.conf</code>文件（vim nginx.conf），因为我的里面配置了其它的内容，我都粘贴出来看起来可能更复杂，我截取重点粘出来。</p>
 <p>设置个跳转路径 ，相当于<code> ip地址/pet</code> 跳转到 <code>IP地址:82端口</code>，这一步不配置也行，直接访问82端口也行。</p>
 <blockquote>
 <p>:zero: 此处请 <font color=red >注意</font> ：提前把服务器的82端口打开</p>
@@ -69,7 +73,7 @@
 <p><strong>执行下面两步：</strong></p>
 <p>校验配置文件：<code>nginx -t</code></p>
 <p>重启gninx：<code>nginx -s reload</code></p>
-<h2 id="6、启动后端项目"><a href="#6、启动后端项目" class="headerlink" title="6、启动后端项目"></a>6、启动后端项目</h2><p>切换到 <code>/pet</code> 目录下</p>
+<h3 id="6、启动后端项目"><a href="#6、启动后端项目" class="headerlink" title="6、启动后端项目"></a>6、启动后端项目</h3><p>切换到 <code>/pet</code> 目录下</p>
 <p>启动命令：</p>
 <p><code>nohup java -Dfile.encoding=utf-8 -jar pet-hospital-0.0.1-SNAPSHOT.jar &gt;&gt; log  2&gt;&amp;1 &amp;</code></p>
 <p>用nohup可以在窗口关闭时，使程序继续运行，我们也可以写个启动的脚本，这样重启起来方便</p>
@@ -85,26 +89,34 @@
 </blockquote>
 <p>这样就会参生log和nohup.out文件了，</p>
 <p><img src="https://cdn.jsdelivr.net/gh/Keafmd/drawing-bed/img/202204261927243.png" alt="image-20220426192659050"></p>
-<h2 id="7、日志查看"><a href="#7、日志查看" class="headerlink" title="7、日志查看"></a>7、日志查看</h2><p>看倒数n行 ： <code>tail -n 100 log</code></p>
+<h3 id="7、日志查看"><a href="#7、日志查看" class="headerlink" title="7、日志查看"></a>7、日志查看</h3><p>看倒数n行 ： <code>tail -n 100 log</code></p>
 <p>一直查看： <code>tail -f log</code></p>
 <p>看下日志后端没问题，基本就是搞定了</p>
 <p>浏览器访问：<code>服务器ip/pet</code> 就可以访问看到项目的界面了</p>
 </div>
-<a class="row" href="/2022/04/28/%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9A%84%E8%BF%90%E5%8A%A8%E8%8C%83%E5%9B%B4%EF%BC%88DFS%EF%BC%89/">→ 机器人的运动范围（DFS）</a><a class="row" href="/2022/04/25/%E9%AA%8C%E8%AF%81%E5%9B%9E%E6%96%87%E4%B8%B2/">→ 验证回文串</a></article>
+  <section class="credit">
+    <button type="button" data-cite>复制出处</button>
+    <strong>版权与转载</strong>
+    <p><span class="writer">牛哄哄的柯南</span> · <a href="https://keafmd.top/2022/04/26/Linux%E9%83%A8%E7%BD%B2%E5%89%8D%E5%90%8E%E7%AB%AF%E5%88%86%E7%A6%BB%E9%A1%B9%E7%9B%AE%EF%BC%88SpringBoot-Vue%EF%BC%89%E3%80%90Nginx%E9%83%A8%E7%BD%B2%E3%80%91/">原文链接</a> · <a href="/reprinted/">转载说明</a></p>
+    <p>引用请注明出处，第三方内容的权利归原作者所有。</p>
+  </section>
+  <section class="related"><h2>相关阅读</h2>
+    <a class="row" href="/2022/06/17/Linux%E9%83%A8%E7%BD%B2Tomcat%E8%B8%A9%E7%9A%84%E5%9D%91%E4%BB%A5%E5%8F%8A%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88%E3%80%908080%E6%97%A0%E6%B3%95%E8%AE%BF%E9%97%AE%E3%80%81%E6%97%A5%E5%BF%97%E6%98%BE%E7%A4%BAXX%E7%AB%AF%E5%8F%A3%E8%A2%AB%E5%8D%A0%E7%94%A8%E3%80%81%E4%BF%AE%E6%94%B9%E9%BB%98%E8%AE%A4%E7%AB%AF%E5%8F%A3%E3%80%81%E6%97%A0%E6%B3%95%E6%8F%90%E4%BE%9B%E5%AE%89%E5%85%A8%E8%BF%9E%E6%8E%A5%E3%80%91/">Linux部署Tomcat踩的坑以及解决方案【8080无法访问、日志显示XX端口被占用、修改默认端口、无法提供安全连接】 ↗</a><a class="row" href="/2021/04/06/SpringBoot%E9%9B%86%E6%88%90%E4%BD%BF%E7%94%A8jsp%EF%BC%88%E8%B6%85%E8%AF%A6%E7%BB%86%EF%BC%89/">SpringBoot集成使用jsp（超详细） ↗</a>
+  </section>
+  <div class="neighbors">
+    <a href="/2022/04/28/%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9A%84%E8%BF%90%E5%8A%A8%E8%8C%83%E5%9B%B4%EF%BC%88DFS%EF%BC%89/"><small>上一篇</small><br>机器人的运动范围（DFS）</a>
+  
+    <a href="/2022/04/25/%E9%AA%8C%E8%AF%81%E5%9B%9E%E6%96%87%E4%B8%B2/"><small>下一篇</small><br>验证回文串</a>
+  </div>
+</article>
 <aside>
-<h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%9C%80%E6%B1%82%E5%BC%95%E5%85%A5"><span class="toc-text">需求引入</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4"><span class="toc-text">步骤</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1%E3%80%81%E5%AF%B9%E5%89%8D%E7%AB%AF%E9%A1%B9%E7%9B%AE%E7%9A%84baseURL%E8%BF%9B%E8%A1%8C%E4%BF%AE%E6%94%B9"><span class="toc-text">1、对前端项目的baseURL进行修改</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2%E3%80%81%E6%89%93%E5%8C%85%E5%89%8D%E7%AB%AF%E9%A1%B9%E7%9B%AE"><span class="toc-text">2、打包前端项目</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3%E3%80%81%E6%89%93%E5%8C%85%E5%90%8E%E7%AB%AF%E9%A1%B9%E7%9B%AE"><span class="toc-text">3、打包后端项目</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4%E3%80%81%E6%8A%8Ajar%E5%8C%85%E5%92%8Cdist%E6%96%87%E4%BB%B6%E5%A4%B9%E4%B8%8A%E4%BC%A0%E7%9A%84%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="toc-text">4、把jar包和dist文件夹上传的服务器</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5%E3%80%81%E4%BF%AE%E6%94%B9nginx%E7%9A%84%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="toc-text">5、修改nginx的配置文件</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6%E3%80%81%E5%90%AF%E5%8A%A8%E5%90%8E%E7%AB%AF%E9%A1%B9%E7%9B%AE"><span class="toc-text">6、启动后端项目</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7%E3%80%81%E6%97%A5%E5%BF%97%E6%9F%A5%E7%9C%8B"><span class="toc-text">7、日志查看</span></a></li></ol></li></ol>
-
-<h2>更多内容</h2><div class="tags">
-
-<a href="/photo/">相册</a>
-
-<a href="/projects/">项目</a>
-
-<a href="/tags/">标签</a>
-
-<a href="/categories/">分类</a>
-</div></aside></div>
-
+  <h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%9C%80%E6%B1%82%E5%BC%95%E5%85%A5"><span class="toc-text">需求引入</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4"><span class="toc-text">步骤</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1%E3%80%81%E5%AF%B9%E5%89%8D%E7%AB%AF%E9%A1%B9%E7%9B%AE%E7%9A%84baseURL%E8%BF%9B%E8%A1%8C%E4%BF%AE%E6%94%B9"><span class="toc-text">1、对前端项目的baseURL进行修改</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2%E3%80%81%E6%89%93%E5%8C%85%E5%89%8D%E7%AB%AF%E9%A1%B9%E7%9B%AE"><span class="toc-text">2、打包前端项目</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3%E3%80%81%E6%89%93%E5%8C%85%E5%90%8E%E7%AB%AF%E9%A1%B9%E7%9B%AE"><span class="toc-text">3、打包后端项目</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4%E3%80%81%E6%8A%8Ajar%E5%8C%85%E5%92%8Cdist%E6%96%87%E4%BB%B6%E5%A4%B9%E4%B8%8A%E4%BC%A0%E7%9A%84%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="toc-text">4、把jar包和dist文件夹上传的服务器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5%E3%80%81%E4%BF%AE%E6%94%B9nginx%E7%9A%84%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="toc-text">5、修改nginx的配置文件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6%E3%80%81%E5%90%AF%E5%8A%A8%E5%90%8E%E7%AB%AF%E9%A1%B9%E7%9B%AE"><span class="toc-text">6、启动后端项目</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7%E3%80%81%E6%97%A5%E5%BF%97%E6%9F%A5%E7%9C%8B"><span class="toc-text">7、日志查看</span></a></li></ol></li></ol>
+  <div class="tags"><a href="/tags/linux/">linux</a><a href="/tags/SpringBoot/">SpringBoot</a><a href="/tags/Vue/">Vue</a><a href="/tags/Nginx/">Nginx</a></div>
+  <a href="/archives/">全部文章 →</a>
+</aside>
+</div>
+<dialog class="zoom" aria-label="图片预览"><button aria-label="关闭图片">×</button><img alt=""></dialog>
+<script defer src="/reading.js"></script>
 </main>
 <footer class="wrap">
   <div class="credits">
