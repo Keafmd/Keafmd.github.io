@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分合 · 文件切割与还原</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#16382f;font:16px/1.6 system-ui,sans-serif}main{max-width:740px;margin:5vh auto;padding:20px}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{font-weight:700}small,p{color:#59716a;font-weight:400}h1{font-size:clamp(26px,5vw,38px);margin:34px 0 0;letter-spacing:-1px}p{margin:6px 0 24px}
+section{background:white;border-radius:22px;padding:clamp(16px,4vw,30px);box-shadow:0 10px 40px #17372e09;border:1px solid #dfe8e3}
+nav{background:#eef3ef;border-radius:13px;padding:5px}button,input,a{font:inherit;border-radius:9px;padding:10px 16px}button,a{cursor:pointer;border:none;background:#11664f;color:white;font-weight:600;text-decoration:none}nav button{flex:1;background:none;color:#59716a;white-space:nowrap}nav [aria-pressed=true]{background:white;color:#11664f;box-shadow:0 2px 6px #19382f15}
+button:hover,a:hover{filter:brightness(.94)}button:disabled{opacity:.55;cursor:wait}
+#drop{width:100%;display:grid;justify-items:center;gap:8px;padding:36px 10px;background:#f6fbf8;color:#11664f;border:2px dashed #b2d2c3;margin:22px 0;border-radius:16px}#drop:hover,#drop.over{background:#e4f5ec}
+svg{background:#daf2e5;border-radius:14px;padding:11px;margin-bottom:6px}
+input{width:90px;border:1px solid #ccdcd3;text-align:center}#result{overflow-wrap:anywhere;margin-top:18px}#result:empty{display:none}
+progress{width:100%;accent-color:#11664f}footer{text-align:center;margin-top:20px}a{display:inline-block;margin:6px 5px 0 0;font-size:14px}a.done{background:#55736a}[hidden]{display:none!important}
+dialog{width:min(360px,92vw);padding:24px;text-align:center;color:inherit;border:0;border-radius:20px;box-shadow:0 20px 70px #102f2640}
+dialog::backdrop{background:#122e2866}
+dialog h2{font-size:21px;margin:0}
+dialog p{font-size:14px;margin:6px 0 12px}
+.qr{width:min(100%,40vh,270px);aspect-ratio:1;margin:0 auto 16px;overflow:hidden;border:1px solid #dfe8e3;border-radius:14px}
+.qr img{display:block;width:100%;height:100%;object-fit:contain}
+.qr.wechat img{width:207%;height:auto;transform:translate(-25.85%,-24.9%)}
+dialog button{width:100%}
+#support{background:transparent;color:#11664f;font-size:14px;text-decoration:underline}
+</style>
+<main>
+<a href="/tools/" style="background:none;padding:0;margin:0 0 18px;color:inherit">← 返回工具箱</a>
+<header><span>◩　分合 / Local Parts</span><small>●　本机处理 · 无需上传</small></header>
+<h1>文件切割与还原</h1>
+<p>为蓝奏云的 100 MB 限制分片，下载后可按原名还原。</p>
+<section>
+<nav><button id="split" aria-pressed="true">切割文件</button><button id="join" aria-pressed="false">还原文件</button></nav>
+<input type="file" hidden id="picker">
+<button id="drop">
+<svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>
+<span id="hint">拖入一个文件，或点击选择</span><small id="note">支持任意格式 · 保留原文件</small></button>
+<div class="row" id="settings"><label>每片上限　<input id="mb" type="number" min="1" max="100" value="99"> MB</label><small>含 ZIP 开销 · 推荐 99 MB</small></div>
+<div id="result" aria-live="polite"></div>
+<progress hidden></progress>
+<div id="actions"></div>
+</section>
+<footer><button hidden id="support">赞赏作者</button><small>逐片 SHA-256 校验　·　请保留原件，直到确认还原成功</small><br><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="background:none;color:inherit">京ICP备2021028928号-1</a></footer>
+</main>
+<dialog id="tip" aria-labelledby="tipTitle" aria-describedby="tipText">
+<h2 id="tipTitle">请作者喝杯咖啡</h2>
+<p id="tipText">如果分合帮到了你，欢迎用微信扫码赞赏。<br>金额随意，跳过也能使用全部功能。</p>
+<div class="qr"><img id="code" alt="作者的微信收款二维码"></div>
+<form method="dialog"><button autofocus>继续免费使用</button></form>
+</dialog>
+<script src="parts.js"></script>
+<script src="ui.js"></script>
+</html>

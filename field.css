@@ -98,3 +98,16 @@ html:has(.zoom[open]){overflow:hidden}
  .neighbors{display:grid}
  .neighbors a{max-width:none;text-align:left!important}
 }
+
+.toolbox{margin:48px 0 72px}
+.toolbox h1{font-size:clamp(26px,3vw,38px)}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:24px}
+.tool-card{display:flex;flex-direction:column;padding:clamp(18px,3vw,30px);border:1px solid var(--line);border-radius:16px}
+.tool-card:is(:hover,:focus-visible){border-color:var(--accent)}
+.tool-card small{align-self:start;background:var(--chip);color:var(--accent);padding:3px 10px;border-radius:6px}
+.tool-card h2{margin:16px 0 6px}
+.tool-card p{margin:0 0 22px;flex:1;color:var(--soft)}
+.tool-card span{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--soft)}
+.tool-card strong{color:var(--accent)}
+@media(max-width:950px){nav{gap:18px}}
+@media(max-width:850px){nav{gap:0;flex-wrap:wrap}.toolbox{margin:30px 0}}
