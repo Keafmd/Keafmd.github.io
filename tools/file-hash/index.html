@@ -22,7 +22,13 @@
 <output id="status" role="status"></output>
 </section>
 </main>
-<footer><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2021028928号-1</a></footer>
+<dialog id="tip" aria-labelledby="tipTitle" aria-describedby="tipText">
+<h2 id="tipTitle">请作者喝杯咖啡</h2>
+<p id="tipText">如果这个工具帮到了你，欢迎用微信扫码赞赏。<br>金额随意，跳过也能使用全部功能。</p>
+<div class="qr"><img id="code" alt="作者的微信收款二维码"></div>
+<form method="dialog"><button autofocus>继续免费使用</button></form>
+</dialog>
+<footer><button hidden id="support">赞赏作者</button><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2021028928号-1</a></footer>
 <script src="../shared/base.js"></script>
 <script src="sha256.umd.min.js"></script>
 <script src="sha512.umd.min.js"></script>

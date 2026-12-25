@@ -96,18 +96,27 @@ function prepare(list){
         result.textContent='全部校验通过，已发起下载'
       })
     }
-    if(!prompted && !$('support').hidden){
-      prompted=true
-      $('tip').showModal()
-    }
+    remind()
   })
 }
-let prompted=false
-$('support').onclick=()=>$('tip').showModal()
+let prompted=false, pending=false
+function remind(){
+  if (prompted) return
+  if ($('support').hidden) { pending=true; return }
+  prompted=true
+  $('tip').showModal()
+}
+$('support').onclick=()=>{
+  prompted=true
+  $('tip').showModal()
+}
 $('code').onload=()=>{
   const img=$('code')
   img.parentElement.classList.toggle('wechat',img.naturalWidth===1449 && img.naturalHeight===1715)
-  if(typeof $('tip').showModal==='function') $('support').hidden=false
+  if(typeof $('tip').showModal==='function'){
+    $('support').hidden=false
+    if (pending) remind()
+  }
 }
 $('code').src='support.png'
 $('split').onclick=()=>mode(false)

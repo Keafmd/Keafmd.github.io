@@ -20,3 +20,13 @@ output,#files{white-space:pre-wrap;overflow-wrap:anywhere}output{color:var(--acc
 img,canvas{display:block;max-width:100%;max-height:390px;object-fit:contain;margin:auto;border-radius:8px}
 footer{text-align:center;font-size:14px;padding:28px 0}footer a{color:inherit}
 [hidden],output:empty,#files:empty{display:none}
+
+#support{display:block;margin:0 auto 8px;background:transparent;color:var(--accent);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#tip{width:min(360px,92vw);padding:24px;text-align:center;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:18px}
+#tip::backdrop{background:#14192388}
+#tip h2{font-size:21px;margin:0}
+#tip p{font-size:14px;margin:6px 0 12px}
+.qr{width:min(100%,40vh,270px);aspect-ratio:1;margin:0 auto 16px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:white}
+.qr img{display:block;width:100%;height:100%;object-fit:contain;max-width:none;max-height:none}
+.qr.wechat img{width:207%;height:auto;transform:translate(-25.85%,-24.9%)}
+#tip button{width:100%}
