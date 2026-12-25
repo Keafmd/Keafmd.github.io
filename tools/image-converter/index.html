@@ -5,19 +5,55 @@
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>图片压缩与格式转换 · Keafmd 工具箱</title>
-<meta name="description" content="调整尺寸和质量，导出 JPEG、PNG 或 WebP。动图只导出静态画面。">
+<meta name="description" content="自定义宽高或选择常用尺寸，导出 JPEG、PNG 或 WebP。动图只导出静态画面。">
 <link rel="stylesheet" href="../shared/base.css">
 </head>
 <body>
 <main>
 <header><a href="../index.html">← Keafmd 工具箱</a><small>本机处理 · 无需上传</small></header>
 <h1>图片压缩与格式转换</h1>
-<p>调整尺寸和质量，导出 JPEG、PNG 或 WebP。动图只导出静态画面。</p>
+<p>自定义宽高或选择常用尺寸，导出 JPEG、PNG 或 WebP。动图只导出静态画面。</p>
 <section>
 
 <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif" aria-label="选择图片">
+<small id="original" hidden></small>
+<div class="row">
+<label>输出尺寸<select id="preset">
+<option value="original">原图尺寸</option>
+<option value="custom">自定义宽高</option>
+<option value="limit">限制最长边</option>
+<optgroup label="头像与社交图片">
+<option value="256x256">小头像 · 256 × 256</option>
+<option value="512x512">头像 · 512 × 512</option>
+<option value="1080x1080">方图 · 1080 × 1080</option>
+<option value="900x383">公众号封面 · 900 × 383</option>
+<option value="1080x1440">竖图 · 1080 × 1440</option>
+</optgroup>
+<optgroup label="证件照参考尺寸">
+<option value="295x413">一寸 · 295 × 413</option>
+<option value="413x579">二寸 · 413 × 579</option>
+</optgroup>
+<optgroup label="屏幕与壁纸">
+<option value="1280x720">高清 · 1280 × 720</option>
+<option value="1920x1080">全高清 · 1920 × 1080</option>
+<option value="1080x1920">手机竖屏 · 1080 × 1920</option>
+<option value="2560x1440">QHD · 2560 × 1440</option>
+<option value="3840x2160">4K · 3840 × 2160</option>
+</optgroup></select></label>
+<label id="limit" hidden>最长边（px）<input id="size" type="number" min="1" max="16384" required placeholder="仅缩小"></label>
+</div>
+<div class="row" id="dimensions" hidden>
+<label>宽度（px）<input type="number" id="width" min="1" max="16384" placeholder="自动"></label>
+<button id="swap" aria-label="交换宽高">⇄ 交换</button>
+<label>高度（px）<input type="number" id="height" min="1" max="16384" placeholder="自动"></label>
+<label>适配方式<select id="fit">
+<option value="cover">等比居中裁剪</option>
+<option value="contain">等比完整留白</option>
+<option value="stretch">拉伸铺满</option></select></label>
+</div>
+<small id="hint"></small>
 <div class="row"><label>输出格式<select id="format"><option>WebP</option><option>JPEG</option><option>PNG</option></select></label>
-<label>最长边（像素）<input id="size" type="number" min="1" max="16384" placeholder="原尺寸"></label>
+
 <label>质量 <span id="level">85%</span><input type="range" id="quality" min="1" max="100" value="85"></label></div>
 <small>PNG 为无损格式，JPEG 会用白色填充透明区域。输出文件有时会比原图更大。</small>
 <div class="row"><button id="convert" class="primary">生成预览</button><button hidden id="save">下载图片</button></div>
