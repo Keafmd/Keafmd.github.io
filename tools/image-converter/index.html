@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图片压缩与格式转换 · Keafmd 工具箱</title>
+<meta name="description" content="调整尺寸和质量，导出 JPEG、PNG 或 WebP。动图只导出静态画面。">
+<link rel="stylesheet" href="../shared/base.css">
+</head>
+<body>
+<main>
+<header><a href="../index.html">← Keafmd 工具箱</a><small>本机处理 · 无需上传</small></header>
+<h1>图片压缩与格式转换</h1>
+<p>调整尺寸和质量，导出 JPEG、PNG 或 WebP。动图只导出静态画面。</p>
+<section>
+
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif" aria-label="选择图片">
+<div class="row"><label>输出格式<select id="format"><option>WebP</option><option>JPEG</option><option>PNG</option></select></label>
+<label>最长边（像素）<input id="size" type="number" min="1" max="16384" placeholder="原尺寸"></label>
+<label>质量 <span id="level">85%</span><input type="range" id="quality" min="1" max="100" value="85"></label></div>
+<small>PNG 为无损格式，JPEG 会用白色填充透明区域。输出文件有时会比原图更大。</small>
+<div class="row"><button id="convert" class="primary">生成预览</button><button hidden id="save">下载图片</button></div>
+<img hidden id="preview" alt="转换后的图片">
+<output id="status" role="status"></output>
+</section>
+</main>
+<footer><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2021028928号-1</a></footer>
+<script src="../shared/base.js"></script>
+<script src="app.js"></script>
+</body></html>

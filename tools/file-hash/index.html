@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文件哈希计算 · Keafmd 工具箱</title>
+<meta name="description" content="分块读取文件，计算 SHA-256 或 SHA-512 摘要，并与已有校验值比对。">
+<link rel="stylesheet" href="../shared/base.css">
+</head>
+<body>
+<main>
+<header><a href="../index.html">← Keafmd 工具箱</a><small>本机处理 · 无需上传</small></header>
+<h1>文件哈希计算</h1>
+<p>分块读取文件，计算 SHA-256 或 SHA-512 摘要，并与已有校验值比对。</p>
+<section>
+
+<input type="file" id="file" aria-label="选择文件">
+<div class="row"><select id="algo" aria-label="算法"><option value="256">SHA-256</option><option value="512">SHA-512</option></select><button class="primary" id="hash">计算哈希</button></div>
+<progress hidden id="bar" max="1"></progress>
+<label>待比对的十六进制校验值（可选）<input id="expected" spellcheck="false"></label><label>结果<textarea readonly id="out" rows="5"></textarea></label><div class="row"><button id="copy">复制结果</button></div>
+<output id="status" role="status"></output>
+</section>
+</main>
+<footer><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2021028928号-1</a></footer>
+<script src="../shared/base.js"></script>
+<script src="sha256.umd.min.js"></script>
+<script src="sha512.umd.min.js"></script>
+<script src="app.js"></script>
+</body></html>

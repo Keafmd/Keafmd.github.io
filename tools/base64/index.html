@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Base64 编解码 · Keafmd 工具箱</title>
+<meta name="description" content="转换 UTF-8 文本，也可以把文件编码成 Base64 或从编码还原文件。">
+<link rel="stylesheet" href="../shared/base.css">
+</head>
+<body>
+<main>
+<header><a href="../index.html">← Keafmd 工具箱</a><small>本机处理 · 无需上传</small></header>
+<h1>Base64 编解码</h1>
+<p>转换 UTF-8 文本，也可以把文件编码成 Base64 或从编码还原文件。</p>
+<section>
+<label>输入内容<textarea id="text" rows="6" spellcheck="false"></textarea></label>
+<div class="row"><button class="primary" id="encode">文本编码</button><button id="decode">解码为文本</button><button id="download">解码为文件</button></div>
+<label>或选择文件编码（最多 20 MB）<input type="file" id="file"></label>
+<button id="binary">文件编码</button><label>结果<textarea readonly id="out" rows="5"></textarea></label><div class="row"><button id="copy">复制结果</button></div>
+<output id="status" role="status"></output>
+</section>
+</main>
+<footer><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2021028928号-1</a></footer>
+<script src="../shared/base.js"></script>
+<script src="app.js"></script>
+</body></html>

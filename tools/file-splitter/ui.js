@@ -15,7 +15,7 @@ function mode(join){
   $('split').setAttribute('aria-pressed',!join)
   $('join').setAttribute('aria-pressed',join)
   $('hint').textContent=join?'拖入全部分片，或点击多选':'拖入一个文件，或点击选择'
-  $('note').textContent=join?'直接选择本工具的 ZIP，无需解压 · 兼容旧 .part':'支持任意格式 · 保留原文件'
+  $('note').textContent=join?'直接选择本工具的 ZIP，无需解压':'支持任意格式 · 保留原文件'
 }
 function download(file,name){
   const link=document.createElement('a')

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>时间戳转换 · Keafmd 工具箱</title>
+<meta name="description" content="在 Unix 时间戳和日期之间转换，同时查看本地时间与 UTC。">
+<link rel="stylesheet" href="../shared/base.css">
+</head>
+<body>
+<main>
+<header><a href="../index.html">← Keafmd 工具箱</a><small>本机处理 · 无需上传</small></header>
+<h1>时间戳转换</h1>
+<p>在 Unix 时间戳和日期之间转换，同时查看本地时间与 UTC。</p>
+<section>
+
+<label>Unix 时间戳<input id="stamp" placeholder="例如 1700000000"></label>
+<div class="row"><select aria-label="单位" id="unit"><option value="1000">秒</option><option value="1">毫秒</option></select><button id="from" class="primary">转为日期</button><button id="now">当前时间</button></div>
+<label>本地日期和时间<input id="date" type="datetime-local" step="0.001"></label>
+<button id="to">转为时间戳</button><label>结果<textarea readonly id="out" rows="5"></textarea></label><div class="row"><button id="copy">复制结果</button></div>
+<output id="status" role="status"></output>
+</section>
+</main>
+<footer><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2021028928号-1</a></footer>
+<script src="../shared/base.js"></script>
+<script src="app.js"></script>
+</body></html>

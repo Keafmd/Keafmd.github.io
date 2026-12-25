@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二维码生成 · Keafmd 工具箱</title>
+<meta name="description" content="输入网址或文字，选择容错等级，生成可下载的 PNG 二维码。">
+<link rel="stylesheet" href="../shared/base.css">
+</head>
+<body>
+<main>
+<header><a href="../index.html">← Keafmd 工具箱</a><small>本机处理 · 无需上传</small></header>
+<h1>二维码生成</h1>
+<p>输入网址或文字，选择容错等级，生成可下载的 PNG 二维码。</p>
+<section>
+<label>输入内容<textarea id="text" rows="6" spellcheck="false"></textarea></label>
+<div class="row"><label>容错等级<select id="ecc"><option>L</option><option selected>M</option><option>Q</option><option>H</option></select></label>
+<button id="make" class="primary">生成二维码</button><button hidden id="save">下载 PNG</button></div><canvas id="qr" hidden></canvas>
+<output id="status" role="status"></output>
+</section>
+</main>
+<footer><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2021028928号-1</a></footer>
+<script src="../shared/base.js"></script>
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+</body></html>
